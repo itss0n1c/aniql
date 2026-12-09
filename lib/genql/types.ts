@@ -18,37 +18,39 @@ export default {
         31,
         35,
         36,
-        42,
-        43,
         44,
-        51,
-        58,
-        63,
+        45,
+        46,
+        47,
+        54,
+        61,
         66,
-        68,
         69,
-        73,
-        74,
-        78,
-        83,
-        86,
-        99,
-        100,
-        111,
-        112,
+        71,
+        75,
+        76,
+        80,
+        85,
+        88,
+        101,
+        102,
         113,
-        119,
-        144,
-        145,
-        146,
-        147,
-        153,
+        114,
+        115,
+        121,
+        148,
+        149,
+        150,
+        151,
         157,
-        166,
-        168,
-        169,
-        177,
-        180
+        161,
+        170,
+        172,
+        173,
+        174,
+        179,
+        183,
+        186
     ],
     "types": {
         "Query": {
@@ -73,10 +75,10 @@ export default {
                         1
                     ],
                     "startDate": [
-                        111
+                        113
                     ],
                     "endDate": [
-                        111
+                        113
                     ],
                     "season": [
                         29
@@ -173,19 +175,19 @@ export default {
                         "[Int]"
                     ],
                     "startDate_greater": [
-                        111
+                        113
                     ],
                     "startDate_lesser": [
-                        111
+                        113
                     ],
                     "startDate_like": [
                         5
                     ],
                     "endDate_greater": [
-                        111
+                        113
                     ],
                     "endDate_lesser": [
-                        111
+                        113
                     ],
                     "endDate_like": [
                         5
@@ -308,13 +310,13 @@ export default {
                         "[CountryCode]"
                     ],
                     "sort": [
-                        42,
+                        45,
                         "[MediaSort]"
                     ]
                 }
             ],
             "MediaTrend": [
-                61,
+                64,
                 {
                     "mediaId": [
                         1
@@ -403,13 +405,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        58,
+                        61,
                         "[MediaTrendSort]"
                     ]
                 }
             ],
             "AiringSchedule": [
-                55,
+                58,
                 {
                     "id": [
                         1
@@ -472,7 +474,7 @@ export default {
                         1
                     ],
                     "sort": [
-                        113,
+                        115,
                         "[AiringSort]"
                     ]
                 }
@@ -507,7 +509,7 @@ export default {
                 }
             ],
             "Staff": [
-                45,
+                48,
                 {
                     "id": [
                         1
@@ -530,13 +532,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        44,
+                        47,
                         "[StaffSort]"
                     ]
                 }
             ],
             "MediaList": [
-                67,
+                70,
                 {
                     "id": [
                         1
@@ -563,10 +565,10 @@ export default {
                         5
                     ],
                     "startedAt": [
-                        111
+                        113
                     ],
                     "completedAt": [
-                        111
+                        113
                     ],
                     "compareWithAuthList": [
                         4
@@ -598,31 +600,31 @@ export default {
                         5
                     ],
                     "startedAt_greater": [
-                        111
+                        113
                     ],
                     "startedAt_lesser": [
-                        111
+                        113
                     ],
                     "startedAt_like": [
                         5
                     ],
                     "completedAt_greater": [
-                        111
+                        113
                     ],
                     "completedAt_lesser": [
-                        111
+                        113
                     ],
                     "completedAt_like": [
                         5
                     ],
                     "sort": [
-                        112,
+                        114,
                         "[MediaListSort]"
                     ]
                 }
             ],
             "MediaListCollection": [
-                148,
+                152,
                 {
                     "userId": [
                         1
@@ -640,10 +642,10 @@ export default {
                         5
                     ],
                     "startedAt": [
-                        111
+                        113
                     ],
                     "completedAt": [
-                        111
+                        113
                     ],
                     "forceSingleCompletedList": [
                         4
@@ -669,25 +671,25 @@ export default {
                         5
                     ],
                     "startedAt_greater": [
-                        111
+                        113
                     ],
                     "startedAt_lesser": [
-                        111
+                        113
                     ],
                     "startedAt_like": [
                         5
                     ],
                     "completedAt_greater": [
-                        111
+                        113
                     ],
                     "completedAt_lesser": [
-                        111
+                        113
                     ],
                     "completedAt_like": [
                         5
                     ],
                     "sort": [
-                        112,
+                        114,
                         "[MediaListSort]"
                     ]
                 }
@@ -728,7 +730,7 @@ export default {
                 7
             ],
             "Notification": [
-                114,
+                116,
                 {
                     "type": [
                         13
@@ -743,7 +745,7 @@ export default {
                 }
             ],
             "Studio": [
-                54,
+                57,
                 {
                     "id": [
                         1
@@ -763,13 +765,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        51,
+                        54,
                         "[StudioSort]"
                     ]
                 }
             ],
             "Review": [
-                72,
+                74,
                 {
                     "id": [
                         1
@@ -784,13 +786,13 @@ export default {
                         25
                     ],
                     "sort": [
-                        69,
+                        71,
                         "[ReviewSort]"
                     ]
                 }
             ],
             "Activity": [
-                122,
+                124,
                 {
                     "id": [
                         1
@@ -805,7 +807,7 @@ export default {
                         1
                     ],
                     "type": [
-                        119
+                        121
                     ],
                     "isFollowing": [
                         4
@@ -864,14 +866,14 @@ export default {
                         "[Int]"
                     ],
                     "type_not": [
-                        119
+                        121
                     ],
                     "type_in": [
-                        119,
+                        121,
                         "[ActivityType]"
                     ],
                     "type_not_in": [
-                        119,
+                        121,
                         "[ActivityType]"
                     ],
                     "createdAt_greater": [
@@ -881,13 +883,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        144,
+                        148,
                         "[ActivitySort]"
                     ]
                 }
             ],
             "ActivityReply": [
-                120,
+                122,
                 {
                     "id": [
                         1
@@ -936,8 +938,14 @@ export default {
                     ]
                 }
             ],
+            "FollowRequest": [
+                7
+            ],
+            "SentFollowRequest": [
+                7
+            ],
             "Thread": [
-                130,
+                132,
                 {
                     "id": [
                         1
@@ -965,13 +973,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        145,
+                        149,
                         "[ThreadSort]"
                     ]
                 }
             ],
             "ThreadComment": [
-                132,
+                134,
                 {
                     "id": [
                         1
@@ -983,13 +991,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        146,
+                        150,
                         "[ThreadCommentSort]"
                     ]
                 }
             ],
             "Recommendation": [
-                77,
+                79,
                 {
                     "id": [
                         1
@@ -1016,7 +1024,7 @@ export default {
                         1
                     ],
                     "sort": [
-                        74,
+                        76,
                         "[RecommendationSort]"
                     ]
                 }
@@ -1028,36 +1036,39 @@ export default {
                         1
                     ],
                     "type": [
-                        147
+                        151
                     ]
                 }
             ],
             "Markdown": [
-                150,
+                154,
                 {
                     "markdown": [
                         5,
                         "String!"
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
             "AniChartUser": [
-                151
+                155
             ],
             "SiteStatistics": [
-                152
+                156
             ],
             "ExternalLinkSourceCollection": [
-                62,
+                65,
                 {
                     "id": [
                         1
                     ],
                     "type": [
-                        63
+                        66
                     ],
                     "mediaType": [
-                        157
+                        161
                     ]
                 }
             ],
@@ -1101,10 +1112,10 @@ export default {
                         1
                     ],
                     "startDate": [
-                        111
+                        113
                     ],
                     "endDate": [
-                        111
+                        113
                     ],
                     "season": [
                         29
@@ -1201,19 +1212,19 @@ export default {
                         "[Int]"
                     ],
                     "startDate_greater": [
-                        111
+                        113
                     ],
                     "startDate_lesser": [
-                        111
+                        113
                     ],
                     "startDate_like": [
                         5
                     ],
                     "endDate_greater": [
-                        111
+                        113
                     ],
                     "endDate_lesser": [
-                        111
+                        113
                     ],
                     "endDate_like": [
                         5
@@ -1336,7 +1347,7 @@ export default {
                         "[CountryCode]"
                     ],
                     "sort": [
-                        42,
+                        45,
                         "[MediaSort]"
                     ]
                 }
@@ -1371,7 +1382,7 @@ export default {
                 }
             ],
             "staff": [
-                45,
+                48,
                 {
                     "id": [
                         1
@@ -1394,13 +1405,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        44,
+                        47,
                         "[StaffSort]"
                     ]
                 }
             ],
             "studios": [
-                54,
+                57,
                 {
                     "id": [
                         1
@@ -1420,13 +1431,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        51,
+                        54,
                         "[StudioSort]"
                     ]
                 }
             ],
             "mediaList": [
-                67,
+                70,
                 {
                     "id": [
                         1
@@ -1453,10 +1464,10 @@ export default {
                         5
                     ],
                     "startedAt": [
-                        111
+                        113
                     ],
                     "completedAt": [
-                        111
+                        113
                     ],
                     "compareWithAuthList": [
                         4
@@ -1488,31 +1499,31 @@ export default {
                         5
                     ],
                     "startedAt_greater": [
-                        111
+                        113
                     ],
                     "startedAt_lesser": [
-                        111
+                        113
                     ],
                     "startedAt_like": [
                         5
                     ],
                     "completedAt_greater": [
-                        111
+                        113
                     ],
                     "completedAt_lesser": [
-                        111
+                        113
                     ],
                     "completedAt_like": [
                         5
                     ],
                     "sort": [
-                        112,
+                        114,
                         "[MediaListSort]"
                     ]
                 }
             ],
             "airingSchedules": [
-                55,
+                58,
                 {
                     "id": [
                         1
@@ -1575,13 +1586,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        113,
+                        115,
                         "[AiringSort]"
                     ]
                 }
             ],
             "mediaTrends": [
-                61,
+                64,
                 {
                     "mediaId": [
                         1
@@ -1670,13 +1681,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        58,
+                        61,
                         "[MediaTrendSort]"
                     ]
                 }
             ],
             "notifications": [
-                114,
+                116,
                 {
                     "type": [
                         13
@@ -1716,6 +1727,12 @@ export default {
                     ]
                 }
             ],
+            "followRequests": [
+                7
+            ],
+            "sentFollowRequests": [
+                7
+            ],
             "mutualFollowers": [
                 7,
                 {
@@ -1730,7 +1747,7 @@ export default {
                 }
             ],
             "activities": [
-                122,
+                124,
                 {
                     "id": [
                         1
@@ -1745,7 +1762,7 @@ export default {
                         1
                     ],
                     "type": [
-                        119
+                        121
                     ],
                     "isFollowing": [
                         4
@@ -1804,14 +1821,14 @@ export default {
                         "[Int]"
                     ],
                     "type_not": [
-                        119
+                        121
                     ],
                     "type_in": [
-                        119,
+                        121,
                         "[ActivityType]"
                     ],
                     "type_not_in": [
-                        119,
+                        121,
                         "[ActivityType]"
                     ],
                     "createdAt_greater": [
@@ -1821,13 +1838,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        144,
+                        148,
                         "[ActivitySort]"
                     ]
                 }
             ],
             "activityReplies": [
-                120,
+                122,
                 {
                     "id": [
                         1
@@ -1838,7 +1855,7 @@ export default {
                 }
             ],
             "threads": [
-                130,
+                132,
                 {
                     "id": [
                         1
@@ -1866,13 +1883,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        145,
+                        149,
                         "[ThreadSort]"
                     ]
                 }
             ],
             "threadComments": [
-                132,
+                134,
                 {
                     "id": [
                         1
@@ -1884,13 +1901,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        146,
+                        150,
                         "[ThreadCommentSort]"
                     ]
                 }
             ],
             "reviews": [
-                72,
+                74,
                 {
                     "id": [
                         1
@@ -1905,13 +1922,13 @@ export default {
                         25
                     ],
                     "sort": [
-                        69,
+                        71,
                         "[ReviewSort]"
                     ]
                 }
             ],
             "recommendations": [
-                77,
+                79,
                 {
                     "id": [
                         1
@@ -1938,7 +1955,7 @@ export default {
                         1
                     ],
                     "sort": [
-                        74,
+                        76,
                         "[RecommendationSort]"
                     ]
                 }
@@ -1950,7 +1967,7 @@ export default {
                         1
                     ],
                     "type": [
-                        147
+                        151
                     ]
                 }
             ],
@@ -1993,6 +2010,9 @@ export default {
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -2003,6 +2023,12 @@ export default {
                 5
             ],
             "isFollowing": [
+                4
+            ],
+            "isFollowRequested": [
+                4
+            ],
+            "isLocked": [
                 4
             ],
             "isFollower": [
@@ -2029,7 +2055,7 @@ export default {
                 }
             ],
             "statistics": [
-                84
+                86
             ],
             "unreadNotificationCount": [
                 1
@@ -2041,13 +2067,13 @@ export default {
                 1
             ],
             "privacy": [
-                99
+                101
             ],
             "donatorBadge": [
                 5
             ],
             "moderatorRoles": [
-                100
+                102
             ],
             "createdAt": [
                 1
@@ -2056,13 +2082,13 @@ export default {
                 1
             ],
             "stats": [
-                101
+                103
             ],
             "moderatorStatus": [
                 5
             ],
             "previousNames": [
-                110
+                112
             ],
             "__typename": [
                 5
@@ -2235,7 +2261,7 @@ export default {
                 }
             ],
             "staff": [
-                49,
+                52,
                 {
                     "page": [
                         1
@@ -2246,7 +2272,7 @@ export default {
                 }
             ],
             "studios": [
-                52,
+                55,
                 {
                     "page": [
                         1
@@ -2282,7 +2308,7 @@ export default {
                 1
             ],
             "relationType": [
-                83,
+                85,
                 {
                     "version": [
                         1
@@ -2311,25 +2337,25 @@ export default {
                 5
             ],
             "voiceActors": [
-                45,
+                48,
                 {
                     "language": [
-                        43
+                        46
                     ],
                     "sort": [
-                        44,
+                        47,
                         "[StaffSort]"
                     ]
                 }
             ],
             "voiceActorRoles": [
-                48,
+                51,
                 {
                     "language": [
-                        43
+                        46
                     ],
                     "sort": [
-                        44,
+                        47,
                         "[StaffSort]"
                     ]
                 }
@@ -2481,10 +2507,10 @@ export default {
                 }
             ],
             "staff": [
-                49,
+                52,
                 {
                     "sort": [
-                        44,
+                        47,
                         "[StaffSort]"
                     ],
                     "page": [
@@ -2496,10 +2522,10 @@ export default {
                 }
             ],
             "studios": [
-                52,
+                55,
                 {
                     "sort": [
-                        51,
+                        54,
                         "[StudioSort]"
                     ],
                     "isMain": [
@@ -2517,10 +2543,10 @@ export default {
                 4
             ],
             "nextAiringEpisode": [
-                55
+                58
             ],
             "airingSchedule": [
-                56,
+                59,
                 {
                     "notYetAired": [
                         4
@@ -2534,10 +2560,10 @@ export default {
                 }
             ],
             "trends": [
-                59,
+                62,
                 {
                     "sort": [
-                        58,
+                        61,
                         "[MediaTrendSort]"
                     ],
                     "releasing": [
@@ -2552,25 +2578,25 @@ export default {
                 }
             ],
             "externalLinks": [
-                62
-            ],
-            "streamingEpisodes": [
-                64
-            ],
-            "rankings": [
                 65
             ],
-            "mediaListEntry": [
+            "streamingEpisodes": [
                 67
             ],
+            "rankings": [
+                68
+            ],
+            "mediaListEntry": [
+                70
+            ],
             "reviews": [
-                70,
+                72,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        69,
+                        71,
                         "[ReviewSort]"
                     ],
                     "page": [
@@ -2582,10 +2608,10 @@ export default {
                 }
             ],
             "recommendations": [
-                75,
+                77,
                 {
                     "sort": [
-                        74,
+                        76,
                         "[RecommendationSort]"
                     ],
                     "page": [
@@ -2597,7 +2623,7 @@ export default {
                 }
             ],
             "stats": [
-                79
+                81
             ],
             "siteUrl": [
                 5
@@ -2763,25 +2789,25 @@ export default {
                 5
             ],
             "voiceActors": [
-                45,
+                48,
                 {
                     "language": [
-                        43
+                        46
                     ],
                     "sort": [
-                        44,
+                        47,
                         "[StaffSort]"
                     ]
                 }
             ],
             "voiceActorRoles": [
-                48,
+                51,
                 {
                     "language": [
-                        43
+                        46
                     ],
                     "sort": [
-                        44,
+                        47,
                         "[StaffSort]"
                     ]
                 }
@@ -2811,6 +2837,9 @@ export default {
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -2826,6 +2855,9 @@ export default {
             "bloodType": [
                 5
             ],
+            "height": [
+                42
+            ],
             "isFavourite": [
                 4
             ],
@@ -2839,7 +2871,7 @@ export default {
                 21,
                 {
                     "sort": [
-                        42,
+                        45,
                         "[MediaSort]"
                     ],
                     "type": [
@@ -2909,6 +2941,32 @@ export default {
                 5
             ]
         },
+        "Height": {
+            "initial": [
+                43
+            ],
+            "min": [
+                43
+            ],
+            "max": [
+                43
+            ],
+            "__typename": [
+                5
+            ]
+        },
+        "HeightValue": {
+            "metric": [
+                44
+            ],
+            "imperial": [
+                5
+            ],
+            "__typename": [
+                5
+            ]
+        },
+        "Float": {},
         "MediaSort": {},
         "StaffLanguage": {},
         "StaffSort": {},
@@ -2917,22 +2975,25 @@ export default {
                 1
             ],
             "name": [
-                46
+                49
             ],
             "language": [
-                43
+                46
             ],
             "languageV2": [
                 5
             ],
             "image": [
-                47
+                50
             ],
             "description": [
                 5,
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -2960,6 +3021,9 @@ export default {
             "bloodType": [
                 5
             ],
+            "height": [
+                42
+            ],
             "isFavourite": [
                 4
             ],
@@ -2973,7 +3037,7 @@ export default {
                 21,
                 {
                     "sort": [
-                        42,
+                        45,
                         "[MediaSort]"
                     ],
                     "type": [
@@ -3009,7 +3073,7 @@ export default {
                 21,
                 {
                     "sort": [
-                        42,
+                        45,
                         "[MediaSort]"
                     ],
                     "onList": [
@@ -3027,7 +3091,7 @@ export default {
                 1
             ],
             "staff": [
-                45
+                48
             ],
             "submitter": [
                 7
@@ -3087,12 +3151,15 @@ export default {
         },
         "StaffRoleType": {
             "voiceActor": [
-                45
+                48
             ],
             "roleNotes": [
                 5
             ],
             "dubGroup": [
+                5
+            ],
+            "characterName": [
                 5
             ],
             "__typename": [
@@ -3101,10 +3168,10 @@ export default {
         },
         "StaffConnection": {
             "edges": [
-                50
+                53
             ],
             "nodes": [
-                45
+                48
             ],
             "pageInfo": [
                 3
@@ -3115,7 +3182,7 @@ export default {
         },
         "StaffEdge": {
             "node": [
-                45
+                48
             ],
             "id": [
                 1
@@ -3133,10 +3200,10 @@ export default {
         "StudioSort": {},
         "StudioConnection": {
             "edges": [
-                53
+                56
             ],
             "nodes": [
-                54
+                57
             ],
             "pageInfo": [
                 3
@@ -3147,7 +3214,7 @@ export default {
         },
         "StudioEdge": {
             "node": [
-                54
+                57
             ],
             "id": [
                 1
@@ -3176,7 +3243,7 @@ export default {
                 21,
                 {
                     "sort": [
-                        42,
+                        45,
                         "[MediaSort]"
                     ],
                     "isMain": [
@@ -3231,10 +3298,10 @@ export default {
         },
         "AiringScheduleConnection": {
             "edges": [
-                57
+                60
             ],
             "nodes": [
-                55
+                58
             ],
             "pageInfo": [
                 3
@@ -3245,7 +3312,7 @@ export default {
         },
         "AiringScheduleEdge": {
             "node": [
-                55
+                58
             ],
             "id": [
                 1
@@ -3257,10 +3324,10 @@ export default {
         "MediaTrendSort": {},
         "MediaTrendConnection": {
             "edges": [
-                60
+                63
             ],
             "nodes": [
-                61
+                64
             ],
             "pageInfo": [
                 3
@@ -3271,7 +3338,7 @@ export default {
         },
         "MediaTrendEdge": {
             "node": [
-                61
+                64
             ],
             "__typename": [
                 5
@@ -3326,7 +3393,7 @@ export default {
                 1
             ],
             "type": [
-                63
+                66
             ],
             "language": [
                 5
@@ -3373,7 +3440,7 @@ export default {
                 1
             ],
             "type": [
-                66
+                69
             ],
             "format": [
                 26
@@ -3409,7 +3476,7 @@ export default {
                 16
             ],
             "score": [
-                68,
+                44,
                 {
                     "format": [
                         18
@@ -3470,14 +3537,13 @@ export default {
                 5
             ]
         },
-        "Float": {},
         "ReviewSort": {},
         "ReviewConnection": {
             "edges": [
-                71
+                73
             ],
             "nodes": [
-                72
+                74
             ],
             "pageInfo": [
                 3
@@ -3488,7 +3554,7 @@ export default {
         },
         "ReviewEdge": {
             "node": [
-                72
+                74
             ],
             "__typename": [
                 5
@@ -3515,6 +3581,9 @@ export default {
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -3525,7 +3594,7 @@ export default {
                 1
             ],
             "userRating": [
-                73
+                75
             ],
             "score": [
                 1
@@ -3556,10 +3625,10 @@ export default {
         "RecommendationSort": {},
         "RecommendationConnection": {
             "edges": [
-                76
+                78
             ],
             "nodes": [
-                77
+                79
             ],
             "pageInfo": [
                 3
@@ -3570,7 +3639,7 @@ export default {
         },
         "RecommendationEdge": {
             "node": [
-                77
+                79
             ],
             "__typename": [
                 5
@@ -3584,7 +3653,7 @@ export default {
                 1
             ],
             "userRating": [
-                78
+                80
             ],
             "media": [
                 23
@@ -3602,13 +3671,13 @@ export default {
         "RecommendationRating": {},
         "MediaStats": {
             "scoreDistribution": [
-                80
+                82
             ],
             "statusDistribution": [
-                81
+                83
             ],
             "airingProgression": [
-                82
+                84
             ],
             "__typename": [
                 5
@@ -3638,10 +3707,10 @@ export default {
         },
         "AiringProgression": {
             "episode": [
-                68
+                44
             ],
             "score": [
-                68
+                44
             ],
             "watching": [
                 1
@@ -3653,10 +3722,10 @@ export default {
         "MediaRelation": {},
         "UserStatisticTypes": {
             "anime": [
-                85
+                87
             ],
             "manga": [
-                85
+                87
             ],
             "__typename": [
                 5
@@ -3667,10 +3736,10 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "standardDeviation": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -3685,145 +3754,145 @@ export default {
                 1
             ],
             "formats": [
-                87,
-                {
-                    "limit": [
-                        1
-                    ],
-                    "sort": [
-                        86,
-                        "[UserStatisticsSort]"
-                    ]
-                }
-            ],
-            "statuses": [
-                88,
-                {
-                    "limit": [
-                        1
-                    ],
-                    "sort": [
-                        86,
-                        "[UserStatisticsSort]"
-                    ]
-                }
-            ],
-            "scores": [
                 89,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "lengths": [
+            "statuses": [
                 90,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "releaseYears": [
+            "scores": [
                 91,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "startYears": [
+            "lengths": [
                 92,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "genres": [
+            "releaseYears": [
                 93,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "tags": [
+            "startYears": [
                 94,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "countries": [
+            "genres": [
                 95,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "voiceActors": [
+            "tags": [
                 96,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "staff": [
+            "countries": [
                 97,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
             ],
-            "studios": [
+            "voiceActors": [
                 98,
                 {
                     "limit": [
                         1
                     ],
                     "sort": [
-                        86,
+                        88,
+                        "[UserStatisticsSort]"
+                    ]
+                }
+            ],
+            "staff": [
+                99,
+                {
+                    "limit": [
+                        1
+                    ],
+                    "sort": [
+                        88,
+                        "[UserStatisticsSort]"
+                    ]
+                }
+            ],
+            "studios": [
+                100,
+                {
+                    "limit": [
+                        1
+                    ],
+                    "sort": [
+                        88,
                         "[UserStatisticsSort]"
                     ]
                 }
@@ -3838,7 +3907,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -3861,7 +3930,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -3884,7 +3953,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -3907,7 +3976,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -3930,7 +3999,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -3953,7 +4022,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -3976,7 +4045,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -3999,7 +4068,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -4022,7 +4091,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -4045,7 +4114,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -4057,7 +4126,7 @@ export default {
                 1
             ],
             "voiceActor": [
-                45
+                48
             ],
             "characterIds": [
                 1
@@ -4071,7 +4140,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -4083,7 +4152,7 @@ export default {
                 1
             ],
             "staff": [
-                45
+                48
             ],
             "__typename": [
                 5
@@ -4094,7 +4163,7 @@ export default {
                 1
             ],
             "meanScore": [
-                68
+                44
             ],
             "minutesWatched": [
                 1
@@ -4106,7 +4175,7 @@ export default {
                 1
             ],
             "studio": [
-                54
+                57
             ],
             "__typename": [
                 5
@@ -4122,49 +4191,49 @@ export default {
                 1
             ],
             "activityHistory": [
-                102
+                104
             ],
             "animeStatusDistribution": [
-                81
+                83
             ],
             "mangaStatusDistribution": [
-                81
+                83
             ],
             "animeScoreDistribution": [
-                80
+                82
             ],
             "mangaScoreDistribution": [
-                80
+                82
             ],
             "animeListScores": [
-                103
-            ],
-            "mangaListScores": [
-                103
-            ],
-            "favouredGenresOverview": [
-                104
-            ],
-            "favouredGenres": [
-                104
-            ],
-            "favouredTags": [
                 105
             ],
-            "favouredActors": [
+            "mangaListScores": [
+                105
+            ],
+            "favouredGenresOverview": [
                 106
             ],
-            "favouredStaff": [
+            "favouredGenres": [
                 106
             ],
-            "favouredStudios": [
+            "favouredTags": [
                 107
             ],
-            "favouredYears": [
+            "favouredActors": [
                 108
             ],
-            "favouredFormats": [
+            "favouredStaff": [
+                108
+            ],
+            "favouredStudios": [
                 109
+            ],
+            "favouredYears": [
+                110
+            ],
+            "favouredFormats": [
+                111
             ],
             "__typename": [
                 5
@@ -4231,7 +4300,7 @@ export default {
         },
         "StaffStats": {
             "staff": [
-                45
+                48
             ],
             "amount": [
                 1
@@ -4248,7 +4317,7 @@ export default {
         },
         "StudioStats": {
             "studio": [
-                54
+                57
             ],
             "amount": [
                 1
@@ -4307,64 +4376,70 @@ export default {
         "AiringSort": {},
         "NotificationUnion": {
             "on_AiringNotification": [
-                115
-            ],
-            "on_FollowingNotification": [
-                116
-            ],
-            "on_ActivityMessageNotification": [
                 117
             ],
+            "on_FollowingNotification": [
+                118
+            ],
+            "on_ActivityMessageNotification": [
+                119
+            ],
             "on_ActivityMentionNotification": [
-                121
+                123
             ],
             "on_ActivityReplyNotification": [
-                125
-            ],
-            "on_ActivityReplySubscribedNotification": [
-                126
-            ],
-            "on_ActivityLikeNotification": [
                 127
             ],
-            "on_ActivityReplyLikeNotification": [
+            "on_ActivityReplySubscribedNotification": [
                 128
             ],
-            "on_ThreadCommentMentionNotification": [
+            "on_ActivityLikeNotification": [
                 129
             ],
+            "on_ActivityReplyLikeNotification": [
+                130
+            ],
+            "on_ThreadCommentMentionNotification": [
+                131
+            ],
             "on_ThreadCommentReplyNotification": [
-                133
-            ],
-            "on_ThreadCommentSubscribedNotification": [
-                134
-            ],
-            "on_ThreadCommentLikeNotification": [
                 135
             ],
-            "on_ThreadLikeNotification": [
+            "on_ThreadCommentSubscribedNotification": [
                 136
             ],
-            "on_RelatedMediaAdditionNotification": [
+            "on_ThreadCommentLikeNotification": [
                 137
             ],
-            "on_MediaDataChangeNotification": [
+            "on_ThreadLikeNotification": [
                 138
             ],
-            "on_MediaMergeNotification": [
+            "on_RelatedMediaAdditionNotification": [
                 139
             ],
-            "on_MediaDeletionNotification": [
+            "on_MediaDataChangeNotification": [
                 140
             ],
-            "on_MediaSubmissionUpdateNotification": [
+            "on_MediaMergeNotification": [
                 141
             ],
-            "on_StaffSubmissionUpdateNotification": [
+            "on_MediaDeletionNotification": [
                 142
             ],
-            "on_CharacterSubmissionUpdateNotification": [
+            "on_MediaSubmissionUpdateNotification": [
                 143
+            ],
+            "on_StaffSubmissionUpdateNotification": [
+                144
+            ],
+            "on_CharacterSubmissionUpdateNotification": [
+                145
+            ],
+            "on_FollowRequestNotification": [
+                146
+            ],
+            "on_FollowRequestAcceptedNotification": [
+                147
             ],
             "__typename": [
                 5
@@ -4439,7 +4514,7 @@ export default {
                 1
             ],
             "message": [
-                118
+                120
             ],
             "user": [
                 7
@@ -4459,7 +4534,7 @@ export default {
                 1
             ],
             "type": [
-                119
+                121
             ],
             "replyCount": [
                 1
@@ -4469,6 +4544,9 @@ export default {
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -4503,7 +4581,7 @@ export default {
                 7
             ],
             "replies": [
-                120
+                122
             ],
             "likes": [
                 7
@@ -4528,6 +4606,9 @@ export default {
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -4570,7 +4651,7 @@ export default {
                 1
             ],
             "activity": [
-                122
+                124
             ],
             "user": [
                 7
@@ -4581,13 +4662,13 @@ export default {
         },
         "ActivityUnion": {
             "on_TextActivity": [
-                123
+                125
             ],
             "on_ListActivity": [
-                124
+                126
             ],
             "on_MessageActivity": [
-                118
+                120
             ],
             "__typename": [
                 5
@@ -4601,7 +4682,7 @@ export default {
                 1
             ],
             "type": [
-                119
+                121
             ],
             "replyCount": [
                 1
@@ -4611,6 +4692,9 @@ export default {
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -4639,7 +4723,7 @@ export default {
                 7
             ],
             "replies": [
-                120
+                122
             ],
             "likes": [
                 7
@@ -4656,7 +4740,7 @@ export default {
                 1
             ],
             "type": [
-                119
+                121
             ],
             "replyCount": [
                 1
@@ -4695,7 +4779,7 @@ export default {
                 23
             ],
             "replies": [
-                120
+                122
             ],
             "likes": [
                 7
@@ -4724,7 +4808,7 @@ export default {
                 1
             ],
             "activity": [
-                122
+                124
             ],
             "user": [
                 7
@@ -4753,7 +4837,7 @@ export default {
                 1
             ],
             "activity": [
-                122
+                124
             ],
             "user": [
                 7
@@ -4782,7 +4866,7 @@ export default {
                 1
             ],
             "activity": [
-                122
+                124
             ],
             "user": [
                 7
@@ -4811,7 +4895,7 @@ export default {
                 1
             ],
             "activity": [
-                122
+                124
             ],
             "user": [
                 7
@@ -4840,10 +4924,10 @@ export default {
                 1
             ],
             "thread": [
-                130
+                132
             ],
             "comment": [
-                132
+                134
             ],
             "user": [
                 7
@@ -4864,6 +4948,9 @@ export default {
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -4919,7 +5006,7 @@ export default {
                 5
             ],
             "categories": [
-                131
+                133
             ],
             "mediaCategories": [
                 23
@@ -4954,6 +5041,9 @@ export default {
                 {
                     "asHtml": [
                         4
+                    ],
+                    "htmlVersion": [
+                        1
                     ]
                 }
             ],
@@ -4973,7 +5063,7 @@ export default {
                 1
             ],
             "thread": [
-                130
+                132
             ],
             "user": [
                 7
@@ -5011,10 +5101,10 @@ export default {
                 1
             ],
             "thread": [
-                130
+                132
             ],
             "comment": [
-                132
+                134
             ],
             "user": [
                 7
@@ -5043,10 +5133,10 @@ export default {
                 1
             ],
             "thread": [
-                130
+                132
             ],
             "comment": [
-                132
+                134
             ],
             "user": [
                 7
@@ -5075,10 +5165,10 @@ export default {
                 1
             ],
             "thread": [
-                130
+                132
             ],
             "comment": [
-                132
+                134
             ],
             "user": [
                 7
@@ -5107,10 +5197,10 @@ export default {
                 1
             ],
             "thread": [
-                130
+                132
             ],
             "comment": [
-                132
+                134
             ],
             "user": [
                 7
@@ -5269,7 +5359,7 @@ export default {
                 1
             ],
             "staff": [
-                45
+                48
             ],
             "__typename": [
                 5
@@ -5301,13 +5391,62 @@ export default {
                 5
             ]
         },
+        "FollowRequestNotification": {
+            "id": [
+                1
+            ],
+            "userId": [
+                1
+            ],
+            "type": [
+                13
+            ],
+            "context": [
+                5
+            ],
+            "pending": [
+                4
+            ],
+            "createdAt": [
+                1
+            ],
+            "user": [
+                7
+            ],
+            "__typename": [
+                5
+            ]
+        },
+        "FollowRequestAcceptedNotification": {
+            "id": [
+                1
+            ],
+            "userId": [
+                1
+            ],
+            "type": [
+                13
+            ],
+            "context": [
+                5
+            ],
+            "createdAt": [
+                1
+            ],
+            "user": [
+                7
+            ],
+            "__typename": [
+                5
+            ]
+        },
         "ActivitySort": {},
         "ThreadSort": {},
         "ThreadCommentSort": {},
         "LikeableType": {},
         "MediaListCollection": {
             "lists": [
-                149
+                153
             ],
             "user": [
                 7
@@ -5316,7 +5455,7 @@ export default {
                 4
             ],
             "statusLists": [
-                67,
+                70,
                 {
                     "asArray": [
                         4
@@ -5324,7 +5463,7 @@ export default {
                 }
             ],
             "customLists": [
-                67,
+                70,
                 {
                     "asArray": [
                         4
@@ -5337,7 +5476,7 @@ export default {
         },
         "MediaListGroup": {
             "entries": [
-                67
+                70
             ],
             "name": [
                 5
@@ -5379,10 +5518,10 @@ export default {
         },
         "SiteStatistics": {
             "users": [
-                154,
+                158,
                 {
                     "sort": [
-                        153,
+                        157,
                         "[SiteTrendSort]"
                     ],
                     "page": [
@@ -5394,10 +5533,10 @@ export default {
                 }
             ],
             "anime": [
-                154,
+                158,
                 {
                     "sort": [
-                        153,
+                        157,
                         "[SiteTrendSort]"
                     ],
                     "page": [
@@ -5409,10 +5548,10 @@ export default {
                 }
             ],
             "manga": [
-                154,
+                158,
                 {
                     "sort": [
-                        153,
+                        157,
                         "[SiteTrendSort]"
                     ],
                     "page": [
@@ -5424,10 +5563,10 @@ export default {
                 }
             ],
             "characters": [
-                154,
+                158,
                 {
                     "sort": [
-                        153,
+                        157,
                         "[SiteTrendSort]"
                     ],
                     "page": [
@@ -5439,10 +5578,10 @@ export default {
                 }
             ],
             "staff": [
-                154,
+                158,
                 {
                     "sort": [
-                        153,
+                        157,
                         "[SiteTrendSort]"
                     ],
                     "page": [
@@ -5454,10 +5593,10 @@ export default {
                 }
             ],
             "studios": [
-                154,
+                158,
                 {
                     "sort": [
-                        153,
+                        157,
                         "[SiteTrendSort]"
                     ],
                     "page": [
@@ -5469,10 +5608,10 @@ export default {
                 }
             ],
             "reviews": [
-                154,
+                158,
                 {
                     "sort": [
-                        153,
+                        157,
                         "[SiteTrendSort]"
                     ],
                     "page": [
@@ -5490,10 +5629,10 @@ export default {
         "SiteTrendSort": {},
         "SiteTrendConnection": {
             "edges": [
-                155
+                159
             ],
             "nodes": [
-                156
+                160
             ],
             "pageInfo": [
                 3
@@ -5504,7 +5643,7 @@ export default {
         },
         "SiteTrendEdge": {
             "node": [
-                156
+                160
             ],
             "__typename": [
                 5
@@ -5563,7 +5702,7 @@ export default {
                         5
                     ],
                     "notificationOptions": [
-                        159,
+                        163,
                         "[NotificationOptionInput]"
                     ],
                     "timezone": [
@@ -5573,10 +5712,10 @@ export default {
                         1
                     ],
                     "animeListOptions": [
-                        160
+                        164
                     ],
                     "mangaListOptions": [
-                        160
+                        164
                     ],
                     "staffNameLanguage": [
                         14
@@ -5585,13 +5724,13 @@ export default {
                         4
                     ],
                     "disabledListActivity": [
-                        161,
+                        165,
                         "[ListActivityOptionInput]"
                     ]
                 }
             ],
             "SaveMediaListEntry": [
-                67,
+                70,
                 {
                     "id": [
                         1
@@ -5603,7 +5742,7 @@ export default {
                         16
                     ],
                     "score": [
-                        68
+                        44
                     ],
                     "scoreRaw": [
                         1
@@ -5634,25 +5773,25 @@ export default {
                         "[String]"
                     ],
                     "advancedScores": [
-                        68,
+                        44,
                         "[Float]"
                     ],
                     "startedAt": [
-                        162
+                        166
                     ],
                     "completedAt": [
-                        162
+                        166
                     ]
                 }
             ],
             "UpdateMediaListEntries": [
-                67,
+                70,
                 {
                     "status": [
                         16
                     ],
                     "score": [
-                        68
+                        44
                     ],
                     "scoreRaw": [
                         1
@@ -5679,14 +5818,14 @@ export default {
                         4
                     ],
                     "advancedScores": [
-                        68,
+                        44,
                         "[Float]"
                     ],
                     "startedAt": [
-                        162
+                        166
                     ],
                     "completedAt": [
-                        162
+                        166
                     ],
                     "ids": [
                         1,
@@ -5695,7 +5834,7 @@ export default {
                 }
             ],
             "DeleteMediaListEntry": [
-                163,
+                167,
                 {
                     "id": [
                         1
@@ -5703,7 +5842,7 @@ export default {
                 }
             ],
             "DeleteCustomList": [
-                163,
+                167,
                 {
                     "customList": [
                         5
@@ -5714,7 +5853,7 @@ export default {
                 }
             ],
             "SaveTextActivity": [
-                123,
+                125,
                 {
                     "id": [
                         1
@@ -5728,7 +5867,7 @@ export default {
                 }
             ],
             "SaveMessageActivity": [
-                118,
+                120,
                 {
                     "id": [
                         1
@@ -5751,7 +5890,7 @@ export default {
                 }
             ],
             "SaveListActivity": [
-                124,
+                126,
                 {
                     "id": [
                         1
@@ -5762,7 +5901,7 @@ export default {
                 }
             ],
             "DeleteActivity": [
-                163,
+                167,
                 {
                     "id": [
                         1
@@ -5770,7 +5909,7 @@ export default {
                 }
             ],
             "ToggleActivityPin": [
-                122,
+                124,
                 {
                     "id": [
                         1
@@ -5781,7 +5920,7 @@ export default {
                 }
             ],
             "ToggleActivitySubscription": [
-                122,
+                124,
                 {
                     "activityId": [
                         1
@@ -5792,7 +5931,7 @@ export default {
                 }
             ],
             "SaveActivityReply": [
-                120,
+                122,
                 {
                     "id": [
                         1
@@ -5809,7 +5948,7 @@ export default {
                 }
             ],
             "DeleteActivityReply": [
-                163,
+                167,
                 {
                     "id": [
                         1
@@ -5823,18 +5962,18 @@ export default {
                         1
                     ],
                     "type": [
-                        147
+                        151
                     ]
                 }
             ],
             "ToggleLikeV2": [
-                164,
+                168,
                 {
                     "id": [
                         1
                     ],
                     "type": [
-                        147
+                        151
                     ]
                 }
             ],
@@ -5847,6 +5986,30 @@ export default {
                 }
             ],
             "DeleteFollower": [
+                7,
+                {
+                    "userId": [
+                        1
+                    ]
+                }
+            ],
+            "CancelFollowRequest": [
+                7,
+                {
+                    "userId": [
+                        1
+                    ]
+                }
+            ],
+            "ApproveFollowRequest": [
+                7,
+                {
+                    "userId": [
+                        1
+                    ]
+                }
+            ],
+            "DeclineFollowRequest": [
                 7,
                 {
                     "userId": [
@@ -5920,7 +6083,7 @@ export default {
                 }
             ],
             "SaveReview": [
-                72,
+                74,
                 {
                     "id": [
                         1
@@ -5943,7 +6106,7 @@ export default {
                 }
             ],
             "DeleteReview": [
-                163,
+                167,
                 {
                     "id": [
                         1
@@ -5951,18 +6114,18 @@ export default {
                 }
             ],
             "RateReview": [
-                72,
+                74,
                 {
                     "reviewId": [
                         1
                     ],
                     "rating": [
-                        73
+                        75
                     ]
                 }
             ],
             "SaveRecommendation": [
-                77,
+                79,
                 {
                     "mediaId": [
                         1
@@ -5971,12 +6134,12 @@ export default {
                         1
                     ],
                     "rating": [
-                        78
+                        80
                     ]
                 }
             ],
             "SaveThread": [
-                130,
+                132,
                 {
                     "id": [
                         1
@@ -6004,7 +6167,7 @@ export default {
                 }
             ],
             "DeleteThread": [
-                163,
+                167,
                 {
                     "id": [
                         1
@@ -6012,7 +6175,7 @@ export default {
                 }
             ],
             "ToggleThreadSubscription": [
-                130,
+                132,
                 {
                     "threadId": [
                         1
@@ -6023,7 +6186,7 @@ export default {
                 }
             ],
             "SaveThreadComment": [
-                132,
+                134,
                 {
                     "id": [
                         1
@@ -6043,7 +6206,7 @@ export default {
                 }
             ],
             "DeleteThreadComment": [
-                163,
+                167,
                 {
                     "id": [
                         1
@@ -6071,7 +6234,7 @@ export default {
                 9,
                 {
                     "highlights": [
-                        165,
+                        169,
                         "[AniChartHighlightInput]"
                     ]
                 }
@@ -6149,22 +6312,22 @@ export default {
         },
         "LikeableUnion": {
             "on_ListActivity": [
-                124
+                126
             ],
             "on_TextActivity": [
-                123
+                125
             ],
             "on_MessageActivity": [
-                118
-            ],
-            "on_ActivityReply": [
                 120
             ],
+            "on_ActivityReply": [
+                122
+            ],
             "on_Thread": [
-                130
+                132
             ],
             "on_ThreadComment": [
-                132
+                134
             ],
             "__typename": [
                 5
@@ -6184,7 +6347,7 @@ export default {
         "ID": {},
         "InternalPage": {
             "mediaSubmissions": [
-                170,
+                175,
                 {
                     "mediaId": [
                         1
@@ -6199,19 +6362,22 @@ export default {
                         1
                     ],
                     "status": [
-                        168
+                        172
                     ],
                     "type": [
                         25
                     ],
+                    "filter": [
+                        173
+                    ],
                     "sort": [
-                        169,
+                        174,
                         "[SubmissionSort]"
                     ]
                 }
             ],
             "characterSubmissions": [
-                174,
+                180,
                 {
                     "characterId": [
                         1
@@ -6223,16 +6389,19 @@ export default {
                         1
                     ],
                     "status": [
-                        168
+                        172
+                    ],
+                    "filter": [
+                        179
                     ],
                     "sort": [
-                        169,
+                        174,
                         "[SubmissionSort]"
                     ]
                 }
             ],
             "staffSubmissions": [
-                175,
+                181,
                 {
                     "staffId": [
                         1
@@ -6244,16 +6413,19 @@ export default {
                         1
                     ],
                     "status": [
-                        168
+                        172
+                    ],
+                    "filter": [
+                        179
                     ],
                     "sort": [
-                        169,
+                        174,
                         "[SubmissionSort]"
                     ]
                 }
             ],
             "revisionHistory": [
-                176,
+                182,
                 {
                     "userId": [
                         1
@@ -6273,7 +6445,7 @@ export default {
                 }
             ],
             "reports": [
-                178,
+                184,
                 {
                     "reporterId": [
                         1
@@ -6284,7 +6456,7 @@ export default {
                 }
             ],
             "modActions": [
-                179,
+                185,
                 {
                     "userId": [
                         1
@@ -6314,7 +6486,7 @@ export default {
                 }
             ],
             "recentlyRepliedActivities": [
-                122,
+                124,
                 {
                     "userId": [
                         1
@@ -6355,10 +6527,10 @@ export default {
                         1
                     ],
                     "startDate": [
-                        111
+                        113
                     ],
                     "endDate": [
-                        111
+                        113
                     ],
                     "season": [
                         29
@@ -6455,19 +6627,19 @@ export default {
                         "[Int]"
                     ],
                     "startDate_greater": [
-                        111
+                        113
                     ],
                     "startDate_lesser": [
-                        111
+                        113
                     ],
                     "startDate_like": [
                         5
                     ],
                     "endDate_greater": [
-                        111
+                        113
                     ],
                     "endDate_lesser": [
-                        111
+                        113
                     ],
                     "endDate_like": [
                         5
@@ -6590,7 +6762,7 @@ export default {
                         "[CountryCode]"
                     ],
                     "sort": [
-                        42,
+                        45,
                         "[MediaSort]"
                     ]
                 }
@@ -6625,7 +6797,7 @@ export default {
                 }
             ],
             "staff": [
-                45,
+                48,
                 {
                     "id": [
                         1
@@ -6648,13 +6820,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        44,
+                        47,
                         "[StaffSort]"
                     ]
                 }
             ],
             "studios": [
-                54,
+                57,
                 {
                     "id": [
                         1
@@ -6674,13 +6846,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        51,
+                        54,
                         "[StudioSort]"
                     ]
                 }
             ],
             "mediaList": [
-                67,
+                70,
                 {
                     "id": [
                         1
@@ -6707,10 +6879,10 @@ export default {
                         5
                     ],
                     "startedAt": [
-                        111
+                        113
                     ],
                     "completedAt": [
-                        111
+                        113
                     ],
                     "compareWithAuthList": [
                         4
@@ -6742,31 +6914,31 @@ export default {
                         5
                     ],
                     "startedAt_greater": [
-                        111
+                        113
                     ],
                     "startedAt_lesser": [
-                        111
+                        113
                     ],
                     "startedAt_like": [
                         5
                     ],
                     "completedAt_greater": [
-                        111
+                        113
                     ],
                     "completedAt_lesser": [
-                        111
+                        113
                     ],
                     "completedAt_like": [
                         5
                     ],
                     "sort": [
-                        112,
+                        114,
                         "[MediaListSort]"
                     ]
                 }
             ],
             "airingSchedules": [
-                55,
+                58,
                 {
                     "id": [
                         1
@@ -6829,13 +7001,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        113,
+                        115,
                         "[AiringSort]"
                     ]
                 }
             ],
             "mediaTrends": [
-                61,
+                64,
                 {
                     "mediaId": [
                         1
@@ -6924,13 +7096,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        58,
+                        61,
                         "[MediaTrendSort]"
                     ]
                 }
             ],
             "notifications": [
-                114,
+                116,
                 {
                     "type": [
                         13
@@ -6970,6 +7142,12 @@ export default {
                     ]
                 }
             ],
+            "followRequests": [
+                7
+            ],
+            "sentFollowRequests": [
+                7
+            ],
             "mutualFollowers": [
                 7,
                 {
@@ -6984,7 +7162,7 @@ export default {
                 }
             ],
             "activities": [
-                122,
+                124,
                 {
                     "id": [
                         1
@@ -6999,7 +7177,7 @@ export default {
                         1
                     ],
                     "type": [
-                        119
+                        121
                     ],
                     "isFollowing": [
                         4
@@ -7058,14 +7236,14 @@ export default {
                         "[Int]"
                     ],
                     "type_not": [
-                        119
+                        121
                     ],
                     "type_in": [
-                        119,
+                        121,
                         "[ActivityType]"
                     ],
                     "type_not_in": [
-                        119,
+                        121,
                         "[ActivityType]"
                     ],
                     "createdAt_greater": [
@@ -7075,13 +7253,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        144,
+                        148,
                         "[ActivitySort]"
                     ]
                 }
             ],
             "activityReplies": [
-                120,
+                122,
                 {
                     "id": [
                         1
@@ -7092,7 +7270,7 @@ export default {
                 }
             ],
             "threads": [
-                130,
+                132,
                 {
                     "id": [
                         1
@@ -7120,13 +7298,13 @@ export default {
                         "[Int]"
                     ],
                     "sort": [
-                        145,
+                        149,
                         "[ThreadSort]"
                     ]
                 }
             ],
             "threadComments": [
-                132,
+                134,
                 {
                     "id": [
                         1
@@ -7138,13 +7316,13 @@ export default {
                         1
                     ],
                     "sort": [
-                        146,
+                        150,
                         "[ThreadCommentSort]"
                     ]
                 }
             ],
             "reviews": [
-                72,
+                74,
                 {
                     "id": [
                         1
@@ -7159,13 +7337,13 @@ export default {
                         25
                     ],
                     "sort": [
-                        69,
+                        71,
                         "[ReviewSort]"
                     ]
                 }
             ],
             "recommendations": [
-                77,
+                79,
                 {
                     "id": [
                         1
@@ -7192,7 +7370,7 @@ export default {
                         1
                     ],
                     "sort": [
-                        74,
+                        76,
                         "[RecommendationSort]"
                     ]
                 }
@@ -7204,7 +7382,7 @@ export default {
                         1
                     ],
                     "type": [
-                        147
+                        151
                     ]
                 }
             ],
@@ -7213,6 +7391,7 @@ export default {
             ]
         },
         "SubmissionStatus": {},
+        "MediaSubmissionCategory": {},
         "SubmissionSort": {},
         "MediaSubmission": {
             "id": [
@@ -7225,7 +7404,7 @@ export default {
                 7
             ],
             "status": [
-                168
+                172
             ],
             "submitterStats": [
                 9
@@ -7239,6 +7418,9 @@ export default {
             "changes": [
                 5
             ],
+            "categories": [
+                173
+            ],
             "locked": [
                 4
             ],
@@ -7249,19 +7431,19 @@ export default {
                 23
             ],
             "characters": [
-                171
+                176
             ],
             "staff": [
-                171
+                176
             ],
             "studios": [
-                171
+                176
             ],
             "relations": [
                 22
             ],
             "externalLinks": [
-                171
+                176
             ],
             "createdAt": [
                 1
@@ -7272,19 +7454,19 @@ export default {
         },
         "MediaSubmissionComparison": {
             "submission": [
-                172
+                177
             ],
             "character": [
-                173
+                178
             ],
             "staff": [
-                50
-            ],
-            "studio": [
                 53
             ],
+            "studio": [
+                56
+            ],
             "externalLink": [
-                62
+                65
             ],
             "__typename": [
                 5
@@ -7319,22 +7501,22 @@ export default {
                 39
             ],
             "voiceActor": [
-                45
+                48
             ],
             "voiceActorSubmission": [
-                45
+                48
             ],
             "staff": [
-                45
+                48
             ],
             "staffSubmission": [
-                45
+                48
             ],
             "studio": [
-                54
+                57
             ],
             "externalLink": [
-                62
+                65
             ],
             "media": [
                 23
@@ -7363,12 +7545,13 @@ export default {
                 39
             ],
             "voiceActor": [
-                45
+                48
             ],
             "__typename": [
                 5
             ]
         },
+        "CharacterStaffSubmissionCategory": {},
         "CharacterSubmission": {
             "id": [
                 1
@@ -7386,12 +7569,18 @@ export default {
                 7
             ],
             "status": [
-                168
+                172
             ],
             "notes": [
                 5
             ],
             "source": [
+                5
+            ],
+            "categories": [
+                179
+            ],
+            "clearedFields": [
                 5
             ],
             "locked": [
@@ -7409,10 +7598,10 @@ export default {
                 1
             ],
             "staff": [
-                45
+                48
             ],
             "submission": [
-                45
+                48
             ],
             "submitter": [
                 7
@@ -7421,12 +7610,18 @@ export default {
                 7
             ],
             "status": [
-                168
+                172
             ],
             "notes": [
                 5
             ],
             "source": [
+                5
+            ],
+            "categories": [
+                179
+            ],
+            "clearedFields": [
                 5
             ],
             "locked": [
@@ -7444,7 +7639,7 @@ export default {
                 1
             ],
             "action": [
-                177
+                183
             ],
             "changes": [
                 9
@@ -7459,13 +7654,13 @@ export default {
                 39
             ],
             "staff": [
-                45
+                48
             ],
             "studio": [
-                54
+                57
             ],
             "externalLink": [
-                62
+                65
             ],
             "createdAt": [
                 1
@@ -7512,7 +7707,7 @@ export default {
                 7
             ],
             "type": [
-                180
+                186
             ],
             "objectId": [
                 1
@@ -7598,10 +7793,10 @@ export default {
         },
         "CharacterSubmissionConnection": {
             "edges": [
-                186
+                192
             ],
             "nodes": [
-                174
+                180
             ],
             "pageInfo": [
                 3
@@ -7612,16 +7807,16 @@ export default {
         },
         "CharacterSubmissionEdge": {
             "node": [
-                174
+                180
             ],
             "role": [
                 36
             ],
             "voiceActors": [
-                45
+                48
             ],
             "submittedVoiceActors": [
-                175
+                181
             ],
             "__typename": [
                 5
@@ -7642,6 +7837,28 @@ export default {
             ],
             "alternative": [
                 5
+            ],
+            "__typename": [
+                5
+            ]
+        },
+        "HeightInput": {
+            "initial": [
+                195
+            ],
+            "min": [
+                195
+            ],
+            "max": [
+                195
+            ],
+            "__typename": [
+                5
+            ]
+        },
+        "HeightValueInput": {
+            "metric": [
+                44
             ],
             "__typename": [
                 5

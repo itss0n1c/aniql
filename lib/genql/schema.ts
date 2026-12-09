@@ -54,6 +54,10 @@ export interface Query {
     Follower: (User | null)
     /** Mutual follower query */
     MutualFollower: (User | null)
+    /** Follow request query */
+    FollowRequest: (User | null)
+    /** Follow requests sent by the authenticated user */
+    SentFollowRequest: (User | null)
     /** Thread query */
     Thread: (Thread | null)
     /** Comment query */
@@ -88,6 +92,8 @@ export interface Page {
     notifications: ((NotificationUnion | null)[] | null)
     followers: ((User | null)[] | null)
     following: ((User | null)[] | null)
+    followRequests: ((User | null)[] | null)
+    sentFollowRequests: ((User | null)[] | null)
     mutualFollowers: ((User | null)[] | null)
     activities: ((ActivityUnion | null)[] | null)
     activityReplies: ((ActivityReply | null)[] | null)
@@ -132,6 +138,10 @@ export interface User {
     bannerImage: (Scalars['String'] | null)
     /** If the authenticated user if following this user */
     isFollowing: (Scalars['Boolean'] | null)
+    /** If the authenticated user has a pending request to follow this user */
+    isFollowRequested: (Scalars['Boolean'] | null)
+    /** If the user's privacy setting hides their profile from the authenticated user */
+    isLocked: (Scalars['Boolean'] | null)
     /** If this user if following the authenticated user */
     isFollower: (Scalars['Boolean'] | null)
     /** If the user is blocked by the authenticated user */
@@ -235,7 +245,7 @@ export interface NotificationOption {
 
 
 /** Notification type enum */
-export type NotificationType = 'ACTIVITY_MESSAGE' | 'ACTIVITY_REPLY' | 'FOLLOWING' | 'ACTIVITY_MENTION' | 'THREAD_COMMENT_MENTION' | 'THREAD_SUBSCRIBED' | 'THREAD_COMMENT_REPLY' | 'AIRING' | 'ACTIVITY_LIKE' | 'ACTIVITY_REPLY_LIKE' | 'THREAD_LIKE' | 'THREAD_COMMENT_LIKE' | 'ACTIVITY_REPLY_SUBSCRIBED' | 'RELATED_MEDIA_ADDITION' | 'MEDIA_DATA_CHANGE' | 'MEDIA_MERGE' | 'MEDIA_DELETION' | 'MEDIA_SUBMISSION_UPDATE' | 'STAFF_SUBMISSION_UPDATE' | 'CHARACTER_SUBMISSION_UPDATE'
+export type NotificationType = 'ACTIVITY_MESSAGE' | 'ACTIVITY_REPLY' | 'FOLLOWING' | 'ACTIVITY_MENTION' | 'THREAD_COMMENT_MENTION' | 'THREAD_SUBSCRIBED' | 'THREAD_COMMENT_REPLY' | 'AIRING' | 'ACTIVITY_LIKE' | 'ACTIVITY_REPLY_LIKE' | 'THREAD_LIKE' | 'THREAD_COMMENT_LIKE' | 'ACTIVITY_REPLY_SUBSCRIBED' | 'RELATED_MEDIA_ADDITION' | 'MEDIA_DATA_CHANGE' | 'MEDIA_MERGE' | 'MEDIA_DELETION' | 'MEDIA_SUBMISSION_UPDATE' | 'STAFF_SUBMISSION_UPDATE' | 'CHARACTER_SUBMISSION_UPDATE' | 'FOLLOW_REQUEST' | 'FOLLOW_REQUEST_ACCEPTED'
 
 
 /** The language the user wants to see staff and character names in */
@@ -625,6 +635,8 @@ export interface Character {
     age: (Scalars['String'] | null)
     /** The characters blood type */
     bloodType: (Scalars['String'] | null)
+    /** The characters height */
+    height: (Height | null)
     /** If the character is marked as favourite by the currently authenticated user */
     isFavourite: Scalars['Boolean']
     /** If the character is blocked from being added to favourites */
@@ -673,6 +685,28 @@ export interface CharacterImage {
 }
 
 
+/** A height, height range, or initial height. A single height has equal min and max. */
+export interface Height {
+    /** The height when first introduced, if it changes later. Min and max are null when this is set. */
+    initial: (HeightValue | null)
+    /** The lowest height in the range */
+    min: (HeightValue | null)
+    /** The highest height in the range */
+    max: (HeightValue | null)
+    __typename: 'Height'
+}
+
+
+/** A height in metric and imperial units */
+export interface HeightValue {
+    /** Height in centimetres (169.5) */
+    metric: (Scalars['Float'] | null)
+    /** Height in feet and inches, rounded to the nearest inch (5'7") */
+    imperial: (Scalars['String'] | null)
+    __typename: 'HeightValue'
+}
+
+
 /** Media sort enums */
 export type MediaSort = 'ID' | 'ID_DESC' | 'TITLE_ROMAJI' | 'TITLE_ROMAJI_DESC' | 'TITLE_ENGLISH' | 'TITLE_ENGLISH_DESC' | 'TITLE_NATIVE' | 'TITLE_NATIVE_DESC' | 'TYPE' | 'TYPE_DESC' | 'FORMAT' | 'FORMAT_DESC' | 'START_DATE' | 'START_DATE_DESC' | 'END_DATE' | 'END_DATE_DESC' | 'SCORE' | 'SCORE_DESC' | 'POPULARITY' | 'POPULARITY_DESC' | 'TRENDING' | 'TRENDING_DESC' | 'EPISODES' | 'EPISODES_DESC' | 'DURATION' | 'DURATION_DESC' | 'STATUS' | 'STATUS_DESC' | 'CHAPTERS' | 'CHAPTERS_DESC' | 'VOLUMES' | 'VOLUMES_DESC' | 'UPDATED_AT' | 'UPDATED_AT_DESC' | 'SEARCH_MATCH' | 'FAVOURITES' | 'FAVOURITES_DESC'
 
@@ -716,6 +750,8 @@ export interface Staff {
     homeTown: (Scalars['String'] | null)
     /** The persons blood type */
     bloodType: (Scalars['String'] | null)
+    /** The persons height */
+    height: (Height | null)
     /** If the staff member is marked as favourite by the currently authenticated user */
     isFavourite: Scalars['Boolean']
     /** If the staff member is blocked from being added to favourites */
@@ -782,6 +818,8 @@ export interface StaffRoleType {
     roleNotes: (Scalars['String'] | null)
     /** Used for grouping roles where multiple dubs exist for the same language. Either dubbing company name or language variant. */
     dubGroup: (Scalars['String'] | null)
+    /** Media specific character name for this voice actor role */
+    characterName: (Scalars['String'] | null)
     __typename: 'StaffRoleType'
 }
 
@@ -1345,7 +1383,7 @@ export interface UserStudioStatistic {
 
 
 /** User's account privacy setting */
-export type UserPrivacy = 'PUBLIC' | 'SEMI_PUBLIC' | 'PRIVATE'
+export type UserPrivacy = 'PUBLIC' | 'SEMI_PUBLIC' | 'PRIVATE' | 'FOLLOWER_REQUESTS'
 
 
 /** Mod role enums */
@@ -1479,7 +1517,7 @@ export type AiringSort = 'ID' | 'ID_DESC' | 'MEDIA_ID' | 'MEDIA_ID_DESC' | 'TIME
 
 
 /** Notification union type */
-export type NotificationUnion = (AiringNotification | FollowingNotification | ActivityMessageNotification | ActivityMentionNotification | ActivityReplyNotification | ActivityReplySubscribedNotification | ActivityLikeNotification | ActivityReplyLikeNotification | ThreadCommentMentionNotification | ThreadCommentReplyNotification | ThreadCommentSubscribedNotification | ThreadCommentLikeNotification | ThreadLikeNotification | RelatedMediaAdditionNotification | MediaDataChangeNotification | MediaMergeNotification | MediaDeletionNotification | MediaSubmissionUpdateNotification | StaffSubmissionUpdateNotification | CharacterSubmissionUpdateNotification) & { __isUnion?: true }
+export type NotificationUnion = (AiringNotification | FollowingNotification | ActivityMessageNotification | ActivityMentionNotification | ActivityReplyNotification | ActivityReplySubscribedNotification | ActivityLikeNotification | ActivityReplyLikeNotification | ThreadCommentMentionNotification | ThreadCommentReplyNotification | ThreadCommentSubscribedNotification | ThreadCommentLikeNotification | ThreadLikeNotification | RelatedMediaAdditionNotification | MediaDataChangeNotification | MediaMergeNotification | MediaDeletionNotification | MediaSubmissionUpdateNotification | StaffSubmissionUpdateNotification | CharacterSubmissionUpdateNotification | FollowRequestNotification | FollowRequestAcceptedNotification) & { __isUnion?: true }
 
 
 /** Notification for when an episode of anime airs */
@@ -2156,6 +2194,44 @@ export interface CharacterSubmissionUpdateNotification {
 }
 
 
+/** Notification for when a user asks to follow the authenticated user */
+export interface FollowRequestNotification {
+    /** The id of the Notification */
+    id: Scalars['Int']
+    /** The id of the user who sent the request */
+    userId: Scalars['Int']
+    /** The type of notification */
+    type: (NotificationType | null)
+    /** The notification context text */
+    context: (Scalars['String'] | null)
+    /** If the request is still waiting for an answer */
+    pending: (Scalars['Boolean'] | null)
+    /** The time the notification was created at */
+    createdAt: (Scalars['Int'] | null)
+    /** The user who sent the request */
+    user: (User | null)
+    __typename: 'FollowRequestNotification'
+}
+
+
+/** Notification for when a user accepts the authenticated user's request to follow them */
+export interface FollowRequestAcceptedNotification {
+    /** The id of the Notification */
+    id: Scalars['Int']
+    /** The id of the user who accepted the request */
+    userId: Scalars['Int']
+    /** The type of notification */
+    type: (NotificationType | null)
+    /** The notification context text */
+    context: (Scalars['String'] | null)
+    /** The time the notification was created at */
+    createdAt: (Scalars['Int'] | null)
+    /** The user who accepted the request */
+    user: (User | null)
+    __typename: 'FollowRequestAcceptedNotification'
+}
+
+
 /** Activity sort enums */
 export type ActivitySort = 'ID' | 'ID_DESC' | 'PINNED'
 
@@ -2300,6 +2376,12 @@ export interface Mutation {
     ToggleFollow: (User | null)
     /** Removes a follower */
     DeleteFollower: (User | null)
+    /** Withdraw the authenticated user's pending request to follow a user */
+    CancelFollowRequest: (User | null)
+    /** Let a user who asked to follow the authenticated user follow them */
+    ApproveFollowRequest: (User | null)
+    /** Turn down a user's request to follow the authenticated user. They are not told. */
+    DeclineFollowRequest: (User | null)
     /** Favourite or unfavourite an anime, manga, character, staff member, or studio */
     ToggleFavourite: (Favourites | null)
     /** Update the order favourites are displayed in */
@@ -2363,6 +2445,8 @@ export interface InternalPage {
     notifications: ((NotificationUnion | null)[] | null)
     followers: ((User | null)[] | null)
     following: ((User | null)[] | null)
+    followRequests: ((User | null)[] | null)
+    sentFollowRequests: ((User | null)[] | null)
     mutualFollowers: ((User | null)[] | null)
     activities: ((ActivityUnion | null)[] | null)
     activityReplies: ((ActivityReply | null)[] | null)
@@ -2377,6 +2461,10 @@ export interface InternalPage {
 
 /** Submission status */
 export type SubmissionStatus = 'PENDING' | 'REJECTED' | 'PARTIALLY_ACCEPTED' | 'ACCEPTED'
+
+
+/** Media submission categories, also used to filter by */
+export type MediaSubmissionCategory = 'RELEASING' | 'NEXT_SEASON' | 'NEW' | 'DUB' | 'TRUSTED_SUBMITTER' | 'SINGLE_CHANGE' | 'CHARACTERS_ONLY' | 'STAFF_ONLY' | 'IMAGES_ONLY' | 'NOTE_ONLY'
 
 
 /** Submission sort enums */
@@ -2397,6 +2485,8 @@ export interface MediaSubmission {
     notes: (Scalars['String'] | null)
     source: (Scalars['String'] | null)
     changes: ((Scalars['String'] | null)[] | null)
+    /** Filter categories the submission falls into */
+    categories: ((MediaSubmissionCategory | null)[] | null)
     /** Whether the submission is locked */
     locked: (Scalars['Boolean'] | null)
     media: (Media | null)
@@ -2461,6 +2551,10 @@ export interface MediaCharacter {
 }
 
 
+/** Character and staff submission categories, also used to filter by */
+export type CharacterStaffSubmissionCategory = 'TRUSTED_SUBMITTER' | 'SINGLE_CHANGE' | 'IMAGES_ONLY' | 'NOTE_ONLY'
+
+
 /** A submission for a character that features in an anime or manga */
 export interface CharacterSubmission {
     /** The id of the submission */
@@ -2478,6 +2572,10 @@ export interface CharacterSubmission {
     /** Inner details of submission status */
     notes: (Scalars['String'] | null)
     source: (Scalars['String'] | null)
+    /** Filter categories the submission falls into */
+    categories: ((CharacterStaffSubmissionCategory | null)[] | null)
+    /** Fields the submission removes, as paths such as name.first. A removed field reads as empty on submission. */
+    clearedFields: ((Scalars['String'] | null)[] | null)
     /** Whether the submission is locked */
     locked: (Scalars['Boolean'] | null)
     createdAt: (Scalars['Int'] | null)
@@ -2502,6 +2600,10 @@ export interface StaffSubmission {
     /** Inner details of submission status */
     notes: (Scalars['String'] | null)
     source: (Scalars['String'] | null)
+    /** Filter categories the submission falls into */
+    categories: ((CharacterStaffSubmissionCategory | null)[] | null)
+    /** Fields the submission removes, as paths such as name.first. A removed field reads as empty on submission. */
+    clearedFields: ((Scalars['String'] | null)[] | null)
     /** Whether the submission is locked */
     locked: (Scalars['Boolean'] | null)
     createdAt: (Scalars['Int'] | null)
@@ -2563,7 +2665,7 @@ export interface ModAction {
     __typename: 'ModAction'
 }
 
-export type ModActionType = 'NOTE' | 'BAN' | 'DELETE' | 'EDIT' | 'EXPIRE' | 'REPORT' | 'RESET' | 'ANON'
+export type ModActionType = 'NOTE' | 'BAN' | 'DELETE' | 'EDIT' | 'EXPIRE' | 'REPORT' | 'RESET' | 'ANON' | 'PIN'
 
 export interface CharacterSubmissionConnection {
     edges: ((CharacterSubmissionEdge | null)[] | null)
@@ -3118,6 +3220,10 @@ export interface QueryGenqlSelection{
     userId: Scalars['Int'], 
     /** The order the results will be returned in */
     sort?: ((UserSort | null)[] | null)} })
+    /** Follow request query */
+    FollowRequest?: UserGenqlSelection
+    /** Follow requests sent by the authenticated user */
+    SentFollowRequest?: UserGenqlSelection
     /** Thread query */
     Thread?: (ThreadGenqlSelection & { __args?: {
     /** Filter by the thread id */
@@ -3177,7 +3283,9 @@ export interface QueryGenqlSelection{
     /** Provide AniList markdown to be converted to html (Requires auth) */
     Markdown?: (ParsedMarkdownGenqlSelection & { __args: {
     /** The markdown to be parsed to html */
-    markdown: Scalars['String']} })
+    markdown: Scalars['String'], 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} })
     AniChartUser?: AniChartUserGenqlSelection
     /** Site statistics query */
     SiteStatistics?: SiteStatisticsGenqlSelection
@@ -3565,6 +3673,8 @@ export interface PageGenqlSelection{
     userId: Scalars['Int'], 
     /** The order the results will be returned in */
     sort?: ((UserSort | null)[] | null)} })
+    followRequests?: UserGenqlSelection
+    sentFollowRequests?: UserGenqlSelection
     mutualFollowers?: (UserGenqlSelection & { __args: {
     /** User id to fetch mutual followers for */
     userId: Scalars['Int'], 
@@ -3722,13 +3832,19 @@ export interface UserGenqlSelection{
     /** The bio written by user (Markdown) */
     about?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** The user's avatar images */
     avatar?: UserAvatarGenqlSelection
     /** The user's banner images */
     bannerImage?: boolean | number
     /** If the authenticated user if following this user */
     isFollowing?: boolean | number
+    /** If the authenticated user has a pending request to follow this user */
+    isFollowRequested?: boolean | number
+    /** If the user's privacy setting hides their profile from the authenticated user */
+    isLocked?: boolean | number
     /** If this user if following the authenticated user */
     isFollower?: boolean | number
     /** If the user is blocked by the authenticated user */
@@ -4245,7 +4361,9 @@ export interface CharacterGenqlSelection{
     /** A general description of the character */
     description?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** The character's gender. Usually Male, Female, or Non-binary but can be any string. */
     gender?: boolean | number
     /** The character's birth date */
@@ -4254,6 +4372,8 @@ export interface CharacterGenqlSelection{
     age?: boolean | number
     /** The characters blood type */
     bloodType?: boolean | number
+    /** The characters height */
+    height?: HeightGenqlSelection
     /** If the character is marked as favourite by the currently authenticated user */
     isFavourite?: boolean | number
     /** If the character is blocked from being added to favourites */
@@ -4309,6 +4429,30 @@ export interface CharacterImageGenqlSelection{
 }
 
 
+/** A height, height range, or initial height. A single height has equal min and max. */
+export interface HeightGenqlSelection{
+    /** The height when first introduced, if it changes later. Min and max are null when this is set. */
+    initial?: HeightValueGenqlSelection
+    /** The lowest height in the range */
+    min?: HeightValueGenqlSelection
+    /** The highest height in the range */
+    max?: HeightValueGenqlSelection
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+
+/** A height in metric and imperial units */
+export interface HeightValueGenqlSelection{
+    /** Height in centimetres (169.5) */
+    metric?: boolean | number
+    /** Height in feet and inches, rounded to the nearest inch (5'7") */
+    imperial?: boolean | number
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+
 /** Voice actors or production staff */
 export interface StaffGenqlSelection{
     /** The id of the staff member */
@@ -4327,7 +4471,9 @@ export interface StaffGenqlSelection{
     /** A general description of the staff member */
     description?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** The person's primary occupations */
     primaryOccupations?: boolean | number
     /** The staff's gender. Usually Male, Female, or Non-binary but can be any string. */
@@ -4342,6 +4488,8 @@ export interface StaffGenqlSelection{
     homeTown?: boolean | number
     /** The persons blood type */
     bloodType?: boolean | number
+    /** The persons height */
+    height?: HeightGenqlSelection
     /** If the staff member is marked as favourite by the currently authenticated user */
     isFavourite?: boolean | number
     /** If the staff member is blocked from being added to favourites */
@@ -4423,6 +4571,8 @@ export interface StaffRoleTypeGenqlSelection{
     roleNotes?: boolean | number
     /** Used for grouping roles where multiple dubs exist for the same language. Either dubbing company name or language variant. */
     dubGroup?: boolean | number
+    /** Media specific character name for this voice actor role */
+    characterName?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
 }
@@ -4730,7 +4880,9 @@ export interface ReviewGenqlSelection{
     /** The main review body text */
     body?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** The total user rating of the review */
     rating?: boolean | number
     /** The amount of user ratings of the review */
@@ -5151,6 +5303,8 @@ export interface NotificationUnionGenqlSelection{
     on_MediaSubmissionUpdateNotification?:MediaSubmissionUpdateNotificationGenqlSelection,
     on_StaffSubmissionUpdateNotification?:StaffSubmissionUpdateNotificationGenqlSelection,
     on_CharacterSubmissionUpdateNotification?:CharacterSubmissionUpdateNotificationGenqlSelection,
+    on_FollowRequestNotification?:FollowRequestNotificationGenqlSelection,
+    on_FollowRequestAcceptedNotification?:FollowRequestAcceptedNotificationGenqlSelection,
     __typename?: boolean | number
 }
 
@@ -5233,7 +5387,9 @@ export interface MessageActivityGenqlSelection{
     /** The message text (Markdown) */
     message?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** If the activity is locked and can receive replies */
     isLocked?: boolean | number
     /** If the currently authenticated user is subscribed to the activity */
@@ -5274,7 +5430,9 @@ export interface ActivityReplyGenqlSelection{
     /** The reply text */
     text?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** The amount of likes the reply has */
     likeCount?: boolean | number
     /** If the currently authenticated user liked the reply */
@@ -5335,7 +5493,9 @@ export interface TextActivityGenqlSelection{
     /** The status text (Markdown) */
     text?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** The url for the activity page on the AniList website */
     siteUrl?: boolean | number
     /** If the activity is locked and can receive replies */
@@ -5528,7 +5688,9 @@ export interface ThreadGenqlSelection{
     /** The text body of the thread (Markdown) */
     body?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** The id of the thread owner user */
     userId?: boolean | number
     /** The id of the user who most recently commented on the thread */
@@ -5594,7 +5756,9 @@ export interface ThreadCommentGenqlSelection{
     /** The text content of the comment (Markdown) */
     comment?: { __args: {
     /** Return the string in pre-parsed html instead of markdown */
-    asHtml?: (Scalars['Boolean'] | null)} } | boolean | number
+    asHtml?: (Scalars['Boolean'] | null), 
+    /** Provide 2 to use the new pre-sanitized HTML with advanced spoilers (labels, inline & nested spoilers) */
+    htmlVersion?: (Scalars['Int'] | null)} } | boolean | number
     /** The amount of likes the comment has */
     likeCount?: boolean | number
     /** If the currently authenticated user liked the comment */
@@ -5862,6 +6026,46 @@ export interface CharacterSubmissionUpdateNotificationGenqlSelection{
     createdAt?: boolean | number
     /** The character that was modified. */
     character?: CharacterGenqlSelection
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+
+/** Notification for when a user asks to follow the authenticated user */
+export interface FollowRequestNotificationGenqlSelection{
+    /** The id of the Notification */
+    id?: boolean | number
+    /** The id of the user who sent the request */
+    userId?: boolean | number
+    /** The type of notification */
+    type?: boolean | number
+    /** The notification context text */
+    context?: boolean | number
+    /** If the request is still waiting for an answer */
+    pending?: boolean | number
+    /** The time the notification was created at */
+    createdAt?: boolean | number
+    /** The user who sent the request */
+    user?: UserGenqlSelection
+    __typename?: boolean | number
+    __scalar?: boolean | number
+}
+
+
+/** Notification for when a user accepts the authenticated user's request to follow them */
+export interface FollowRequestAcceptedNotificationGenqlSelection{
+    /** The id of the Notification */
+    id?: boolean | number
+    /** The id of the user who accepted the request */
+    userId?: boolean | number
+    /** The type of notification */
+    type?: boolean | number
+    /** The notification context text */
+    context?: boolean | number
+    /** The time the notification was created at */
+    createdAt?: boolean | number
+    /** The user who accepted the request */
+    user?: UserGenqlSelection
     __typename?: boolean | number
     __scalar?: boolean | number
 }
@@ -6181,6 +6385,18 @@ export interface MutationGenqlSelection{
     DeleteFollower?: (UserGenqlSelection & { __args?: {
     /** The id of the user to remove the follower status of */
     userId?: (Scalars['Int'] | null)} })
+    /** Withdraw the authenticated user's pending request to follow a user */
+    CancelFollowRequest?: (UserGenqlSelection & { __args?: {
+    /** The id of the user the request was sent to */
+    userId?: (Scalars['Int'] | null)} })
+    /** Let a user who asked to follow the authenticated user follow them */
+    ApproveFollowRequest?: (UserGenqlSelection & { __args?: {
+    /** The id of the user who sent the request */
+    userId?: (Scalars['Int'] | null)} })
+    /** Turn down a user's request to follow the authenticated user. They are not told. */
+    DeclineFollowRequest?: (UserGenqlSelection & { __args?: {
+    /** The id of the user who sent the request */
+    userId?: (Scalars['Int'] | null)} })
     /** Favourite or unfavourite an anime, manga, character, staff member, or studio */
     ToggleFavourite?: (FavouritesGenqlSelection & { __args?: {
     /** The id of the anime to un/favourite */
@@ -6360,6 +6576,8 @@ export interface InternalPageGenqlSelection{
     mediaSubmissions?: (MediaSubmissionGenqlSelection & { __args?: {mediaId?: (Scalars['Int'] | null), submissionId?: (Scalars['Int'] | null), userId?: (Scalars['Int'] | null), assigneeId?: (Scalars['Int'] | null), status?: (SubmissionStatus | null), 
     /** Filter by the media's type */
     type?: (MediaType | null), 
+    /** Filter by the kind of changes in the submission */
+    filter?: (MediaSubmissionCategory | null), 
     /** The order the results will be returned in */
     sort?: ((SubmissionSort | null)[] | null)} })
     characterSubmissions?: (CharacterSubmissionGenqlSelection & { __args?: {characterId?: (Scalars['Int'] | null), 
@@ -6367,6 +6585,8 @@ export interface InternalPageGenqlSelection{
     userId?: (Scalars['Int'] | null), assigneeId?: (Scalars['Int'] | null), 
     /** Filter by the status of the submission */
     status?: (SubmissionStatus | null), 
+    /** Filter by the kind of changes in the submission */
+    filter?: (CharacterStaffSubmissionCategory | null), 
     /** The order the results will be returned in */
     sort?: ((SubmissionSort | null)[] | null)} })
     staffSubmissions?: (StaffSubmissionGenqlSelection & { __args?: {staffId?: (Scalars['Int'] | null), 
@@ -6374,6 +6594,8 @@ export interface InternalPageGenqlSelection{
     userId?: (Scalars['Int'] | null), assigneeId?: (Scalars['Int'] | null), 
     /** Filter by the status of the submission */
     status?: (SubmissionStatus | null), 
+    /** Filter by the kind of changes in the submission */
+    filter?: (CharacterStaffSubmissionCategory | null), 
     /** The order the results will be returned in */
     sort?: ((SubmissionSort | null)[] | null)} })
     revisionHistory?: (RevisionHistoryGenqlSelection & { __args?: {
@@ -6772,6 +6994,8 @@ export interface InternalPageGenqlSelection{
     userId: Scalars['Int'], 
     /** The order the results will be returned in */
     sort?: ((UserSort | null)[] | null)} })
+    followRequests?: UserGenqlSelection
+    sentFollowRequests?: UserGenqlSelection
     mutualFollowers?: (UserGenqlSelection & { __args: {
     /** User id to fetch mutual followers for */
     userId: Scalars['Int'], 
@@ -6919,6 +7143,8 @@ export interface MediaSubmissionGenqlSelection{
     notes?: boolean | number
     source?: boolean | number
     changes?: boolean | number
+    /** Filter categories the submission falls into */
+    categories?: boolean | number
     /** Whether the submission is locked */
     locked?: boolean | number
     media?: MediaGenqlSelection
@@ -7004,6 +7230,10 @@ export interface CharacterSubmissionGenqlSelection{
     /** Inner details of submission status */
     notes?: boolean | number
     source?: boolean | number
+    /** Filter categories the submission falls into */
+    categories?: boolean | number
+    /** Fields the submission removes, as paths such as name.first. A removed field reads as empty on submission. */
+    clearedFields?: boolean | number
     /** Whether the submission is locked */
     locked?: boolean | number
     createdAt?: boolean | number
@@ -7029,6 +7259,10 @@ export interface StaffSubmissionGenqlSelection{
     /** Inner details of submission status */
     notes?: boolean | number
     source?: boolean | number
+    /** Filter categories the submission falls into */
+    categories?: boolean | number
+    /** Fields the submission removes, as paths such as name.first. A removed field reads as empty on submission. */
+    clearedFields?: boolean | number
     /** Whether the submission is locked */
     locked?: boolean | number
     createdAt?: boolean | number
@@ -7164,6 +7398,22 @@ last?: (Scalars['String'] | null),
 native?: (Scalars['String'] | null),
 /** Other names the character might be referred by */
 alternative?: ((Scalars['String'] | null)[] | null)}
+
+
+/** A height (equal min and max), height range, or initial height */
+export interface HeightInput {
+/** The height when first introduced, if it changes later. Cannot be combined with min and max. */
+initial?: (HeightValueInput | null),
+/** The lowest height in the range, required with max */
+min?: (HeightValueInput | null),
+/** The highest height in the range, required with min */
+max?: (HeightValueInput | null)}
+
+
+/** A height in centimetres */
+export interface HeightValueInput {
+/** Height in centimetres (169.5) */
+metric: Scalars['Float']}
 
 
 /** User data for moderators */
@@ -7367,6 +7617,22 @@ export interface UserModDataGenqlSelection{
     export const isCharacterImage = (obj?: { __typename?: any } | null): obj is CharacterImage => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isCharacterImage"')
       return CharacterImage_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
+    const Height_possibleTypes: string[] = ['Height']
+    export const isHeight = (obj?: { __typename?: any } | null): obj is Height => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isHeight"')
+      return Height_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
+    const HeightValue_possibleTypes: string[] = ['HeightValue']
+    export const isHeightValue = (obj?: { __typename?: any } | null): obj is HeightValue => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isHeightValue"')
+      return HeightValue_possibleTypes.includes(obj.__typename)
     }
     
 
@@ -7795,7 +8061,7 @@ export interface UserModDataGenqlSelection{
     
 
 
-    const NotificationUnion_possibleTypes: string[] = ['AiringNotification','FollowingNotification','ActivityMessageNotification','ActivityMentionNotification','ActivityReplyNotification','ActivityReplySubscribedNotification','ActivityLikeNotification','ActivityReplyLikeNotification','ThreadCommentMentionNotification','ThreadCommentReplyNotification','ThreadCommentSubscribedNotification','ThreadCommentLikeNotification','ThreadLikeNotification','RelatedMediaAdditionNotification','MediaDataChangeNotification','MediaMergeNotification','MediaDeletionNotification','MediaSubmissionUpdateNotification','StaffSubmissionUpdateNotification','CharacterSubmissionUpdateNotification']
+    const NotificationUnion_possibleTypes: string[] = ['AiringNotification','FollowingNotification','ActivityMessageNotification','ActivityMentionNotification','ActivityReplyNotification','ActivityReplySubscribedNotification','ActivityLikeNotification','ActivityReplyLikeNotification','ThreadCommentMentionNotification','ThreadCommentReplyNotification','ThreadCommentSubscribedNotification','ThreadCommentLikeNotification','ThreadLikeNotification','RelatedMediaAdditionNotification','MediaDataChangeNotification','MediaMergeNotification','MediaDeletionNotification','MediaSubmissionUpdateNotification','StaffSubmissionUpdateNotification','CharacterSubmissionUpdateNotification','FollowRequestNotification','FollowRequestAcceptedNotification']
     export const isNotificationUnion = (obj?: { __typename?: any } | null): obj is NotificationUnion => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isNotificationUnion"')
       return NotificationUnion_possibleTypes.includes(obj.__typename)
@@ -8023,6 +8289,22 @@ export interface UserModDataGenqlSelection{
     export const isCharacterSubmissionUpdateNotification = (obj?: { __typename?: any } | null): obj is CharacterSubmissionUpdateNotification => {
       if (!obj?.__typename) throw new Error('__typename is missing in "isCharacterSubmissionUpdateNotification"')
       return CharacterSubmissionUpdateNotification_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
+    const FollowRequestNotification_possibleTypes: string[] = ['FollowRequestNotification']
+    export const isFollowRequestNotification = (obj?: { __typename?: any } | null): obj is FollowRequestNotification => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isFollowRequestNotification"')
+      return FollowRequestNotification_possibleTypes.includes(obj.__typename)
+    }
+    
+
+
+    const FollowRequestAcceptedNotification_possibleTypes: string[] = ['FollowRequestAcceptedNotification']
+    export const isFollowRequestAcceptedNotification = (obj?: { __typename?: any } | null): obj is FollowRequestAcceptedNotification => {
+      if (!obj?.__typename) throw new Error('__typename is missing in "isFollowRequestAcceptedNotification"')
+      return FollowRequestAcceptedNotification_possibleTypes.includes(obj.__typename)
     }
     
 
@@ -8259,7 +8541,9 @@ export const enumNotificationType = {
    MEDIA_DELETION: 'MEDIA_DELETION' as const,
    MEDIA_SUBMISSION_UPDATE: 'MEDIA_SUBMISSION_UPDATE' as const,
    STAFF_SUBMISSION_UPDATE: 'STAFF_SUBMISSION_UPDATE' as const,
-   CHARACTER_SUBMISSION_UPDATE: 'CHARACTER_SUBMISSION_UPDATE' as const
+   CHARACTER_SUBMISSION_UPDATE: 'CHARACTER_SUBMISSION_UPDATE' as const,
+   FOLLOW_REQUEST: 'FOLLOW_REQUEST' as const,
+   FOLLOW_REQUEST_ACCEPTED: 'FOLLOW_REQUEST_ACCEPTED' as const
 }
 
 export const enumUserStaffNameLanguage = {
@@ -8520,7 +8804,8 @@ export const enumUserStatisticsSort = {
 export const enumUserPrivacy = {
    PUBLIC: 'PUBLIC' as const,
    SEMI_PUBLIC: 'SEMI_PUBLIC' as const,
-   PRIVATE: 'PRIVATE' as const
+   PRIVATE: 'PRIVATE' as const,
+   FOLLOWER_REQUESTS: 'FOLLOWER_REQUESTS' as const
 }
 
 export const enumModRole = {
@@ -8652,9 +8937,29 @@ export const enumSubmissionStatus = {
    ACCEPTED: 'ACCEPTED' as const
 }
 
+export const enumMediaSubmissionCategory = {
+   RELEASING: 'RELEASING' as const,
+   NEXT_SEASON: 'NEXT_SEASON' as const,
+   NEW: 'NEW' as const,
+   DUB: 'DUB' as const,
+   TRUSTED_SUBMITTER: 'TRUSTED_SUBMITTER' as const,
+   SINGLE_CHANGE: 'SINGLE_CHANGE' as const,
+   CHARACTERS_ONLY: 'CHARACTERS_ONLY' as const,
+   STAFF_ONLY: 'STAFF_ONLY' as const,
+   IMAGES_ONLY: 'IMAGES_ONLY' as const,
+   NOTE_ONLY: 'NOTE_ONLY' as const
+}
+
 export const enumSubmissionSort = {
    ID: 'ID' as const,
    ID_DESC: 'ID_DESC' as const
+}
+
+export const enumCharacterStaffSubmissionCategory = {
+   TRUSTED_SUBMITTER: 'TRUSTED_SUBMITTER' as const,
+   SINGLE_CHANGE: 'SINGLE_CHANGE' as const,
+   IMAGES_ONLY: 'IMAGES_ONLY' as const,
+   NOTE_ONLY: 'NOTE_ONLY' as const
 }
 
 export const enumRevisionHistoryAction = {
@@ -8670,5 +8975,6 @@ export const enumModActionType = {
    EXPIRE: 'EXPIRE' as const,
    REPORT: 'REPORT' as const,
    RESET: 'RESET' as const,
-   ANON: 'ANON' as const
+   ANON: 'ANON' as const,
+   PIN: 'PIN' as const
 }
