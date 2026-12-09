@@ -34,13 +34,15 @@
 		"build": "bun build:lib && bun build:docs"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.8",
+		"@biomejs/biome": "2.6.10",
 		"@genql/cli": "6.3.4",
-		"@types/bun": "1.4.4",
+		"@types/bun": "1.4.5",
 		"@arkenv/core": "1.0.0-rc.4",
-		"arktype": "2.2.9",
-		"tsdown": "0.23.7",
-		"typedoc-github-theme": "0.4.0"
+		"@typescript/native": "npm:typescript@7.0.2",
+		"arktype": "3.0.6",
+		"tsdown": "0.23.9",
+		"typedoc-github-theme": "0.4.0",
+		"typescript": "6.0.3"
 	},
 	"repository": {
 		"type": "git",
